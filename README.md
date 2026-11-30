@@ -1,4 +1,4 @@
-# Lab04_MyST_EquipoN — Agente de RL Semi-Markov para BTCUSDT (1h)
+# Lab04_MyST_EquipoAbdon — Agente de RL Semi-Markov para BTCUSDT (1h)
 
 **Curso:** Microestructuras y Sistemas de Trading — ITESO
 **Entrega:** Laboratorio 04 · Módulo 4 (Reinforcement Learning)
@@ -8,8 +8,6 @@
 | Nombre | Rol |
 |---|---|
 | Abdon Islas Leon | Formulación matemática, implementación del entorno y entrenamiento, análisis cuantitativo, documentación y exposición |
-
-> *Nota:* Sustituir `EquipoN` por el número de equipo asignado en clase.
 
 ---
 
