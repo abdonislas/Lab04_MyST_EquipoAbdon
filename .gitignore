@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# entornos virtuales
+.venv/
+venv/
+env/
+
+# sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# intermedios de construir.py (Markdown y LaTeX con las cifras insertadas, auxiliares de XeLaTeX)
+docs/fuente/generado/
