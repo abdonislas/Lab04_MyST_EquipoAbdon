@@ -1,0 +1,408 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme[progressbar=frametitle,numbering=fraction]{metropolis}
+\usepackage{fontspec}
+\IfFontExistsTF{Inter}{\setsansfont{Inter}}{\setsansfont{Noto Sans}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\graphicspath{{../../../artifacts/}{../figuras/}}
+
+% paleta: azul marino (estructura), gris pizarra (texto secundario), azul y rojo como en las graficas
+\definecolor{marino}{HTML}{14283F}
+\definecolor{pizarra}{HTML}{4A5568}
+\definecolor{azul}{HTML}{1F4E79}
+\definecolor{rojo}{HTML}{8B1A1A}
+\definecolor{naranja}{HTML}{E08A00}
+\definecolor{verde}{HTML}{6B8E23}
+\definecolor{fondo}{HTML}{F3F5F8}
+\setbeamercolor{frametitle}{bg=marino,fg=white}
+\setbeamercolor{progress bar}{fg=naranja,bg=fondo}
+\setbeamercolor{normal text}{fg=black!85}
+\setbeamercolor{alerted text}{fg=rojo}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{frame footer}{\textcolor{pizarra}{Lab 04 MyST · Agente de RL semi-Markov para BTCUSDT}}
+\setbeamerfont{page number in head/foot}{size=\scriptsize}
+\setbeamertemplate{itemize item}{\textcolor{azul}{\footnotesize$\blacktriangleright$}}
+\setbeamersize{text margin left=0.7cm,text margin right=0.7cm}
+\addtobeamertemplate{itemize/enumerate body begin}{}{\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}}
+
+\newcommand{\dato}[1]{\textcolor{azul}{\textbf{#1}}}
+\newcommand{\mal}[1]{\textcolor{rojo}{\textbf{#1}}}
+\newcommand{\nota}[1]{{\footnotesize\textcolor{pizarra}{#1}}}
+% tarjeta KPI: \kpi{color}{cifra}{etiqueta}
+\newcommand{\kpi}[3]{%
+  \begin{tcolorbox}[enhanced,colback=fondo,colframe=fondo,borderline west={3pt}{0pt}{#1},arc=2pt,
+    left=5pt,right=3pt,top=2pt,bottom=2pt,width=\linewidth,halign=flush left]
+  {\large\bfseries\textcolor{#1}{#2}}\\[0pt]{\footnotesize\textcolor{pizarra}{#3}}
+  \end{tcolorbox}}
+% tarjeta de texto con titulo
+\newtcolorbox{tarjeta}[2][azul]{enhanced,colback=fondo,colframe=fondo,borderline north={2.5pt}{0pt}{#1},arc=2pt,
+  left=5pt,right=5pt,top=2pt,bottom=3pt,fonttitle=\small\bfseries,coltitle=#1,colbacktitle=fondo,
+  title={#2},attach title to upper={\par\smallskip},fontupper=\small,halign=flush left}
+
+\title{Agente de RL semi-Markov para BTCUSDT horario}
+\subtitle{Laboratorio 04 · Microestructuras y Sistemas de Trading}
+\author{Abdon · Lab04\_MyST\_EquipoN}
+\institute{ITESO · Departamento de Matemáticas y Física}
+\date{}
+
+\begin{document}
+\maketitle
+
+% 1 ---------------------------------------------------------------------------------------------
+\begin{frame}{El agente pierde {{ag_retorno_total}}; comprar BTC y no hacer nada ganó {{btc_retorno_total}}}
+\begin{columns}[T,onlytextwidth]
+\column{0.235\textwidth}\kpi{azul}{{{ag_retorno_total}}}{Mi agente · Sharpe {{ag_sharpe}}}
+\column{0.235\textwidth}\kpi{naranja}{{{btc_retorno_total}}}{Comprar BTC · Sharpe {{btc_sharpe}}}
+\column{0.235\textwidth}\kpi{verde}{{{spy_retorno_total}}}{S\&P 500 · Sharpe {{spy_sharpe}}}
+\column{0.235\textwidth}\kpi{rojo}{{{alea_retorno_total}}}{Al azar · Sharpe {{alea_sharpe}}}
+\end{columns}
+\vspace{2pt}
+\begin{columns}[c,onlytextwidth]
+\column{0.58\textwidth}
+\includegraphics[width=\textwidth,height=4.1cm,keepaspectratio]{p_resumen_folds.png}
+\column{0.39\textwidth}
+\small
+\textbf{¿Qué significa?}
+\begin{itemize}
+\item Le gana al azar solo porque opera menos
+\item Opera {{ag_operaciones}} veces por fold (rota {{ag_rotacion_anual}}x el capital; el azar, {{alea_rotacion_anual}}x)
+\item Acierta {{ag_hit_rate}}; el azar, {{alea_hit_rate}}
+\item No encontró una ventaja real
+\end{itemize}
+\nota{Promedio de 4 folds de prueba, pagando 0.125\% por lado (0.25\% ida y vuelta).}
+\end{columns}
+\end{frame}
+
+% 2 ---------------------------------------------------------------------------------------------
+\begin{frame}{Por hora, BTC casi no tiene tendencia: domina el ruido}
+\begin{columns}[T,onlytextwidth]
+\column{0.52\textwidth}
+\kpi{azul}{75,082 horas}{de datos; 1,114 horas faltantes que no inventé}
+\vspace{2pt}
+\small\textbf{P1. Periodos del entrenamiento}\\[2pt]
+\footnotesize
+\begin{tabular}{lrr}
+\toprule
+Periodo & Cambio & Volatilidad \\
+\midrule
+Caída 2018 & $-72\%$ & 69\% \\
+Subida 2020-21 & $+1{,}225\%$ & 71\% \\
+Caída 2022 & $-77\%$ & 67\% \\
+Subida tranquila 2023-24 & $+493\%$ & 48\% \\
+\bottomrule
+\end{tabular}
+\vspace{6pt}
+\begin{tarjeta}[rojo]{Descartado}
+Darle al agente los precios tal cual.
+\end{tarjeta}
+\column{0.44\textwidth}
+\begin{tarjeta}{P2. Lo que encontré en los datos}
+\begin{itemize}
+\item Sube 0.005\% por hora, pero se mueve ±0.9\% (ruido >> deriva)
+\item Una hora no predice la siguiente (ACF $\approx -0.05$)
+\item Las horas agitadas siguen agitadas (clustering de volatilidad)
+\item El precio no es estacionario (prueba ADF): uso retornos
+\end{itemize}
+\end{tarjeta}
+\end{columns}
+\end{frame}
+
+% 3 ---------------------------------------------------------------------------------------------
+\begin{frame}{Marco de Powell: 22 variables y decisiones solo sin posición}
+\begin{columns}[T,onlytextwidth]
+\column{0.32\textwidth}
+\begin{tarjeta}{Físico $R_n$: su cuenta (3)}
+Caída del capital, última operación y horas sin operar
+\end{tarjeta}
+\column{0.32\textwidth}
+\begin{tarjeta}{Información $I_n$: mercado (17)}
+Cambios recientes, volatilidad, tendencia, volumen, hora y día
+\end{tarjeta}
+\column{0.32\textwidth}
+\begin{tarjeta}{Creencia $B_n$: estimaciones (2)}
+Fuerza de tendencia ($t$) y volatilidad EWMA
+\end{tarjeta}
+\end{columns}
+\vspace{8pt}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\small
+\begin{itemize}
+\item 3 opciones: esperar, comprar o vender en corto
+\item Ya dentro, una regla fija cierra la posición
+\item Escalo los datos solo con el entrenamiento
+\end{itemize}
+\textbf{Objetivo:} $\max_\pi \mathbb{E}\big[\sum_n \gamma^{t_n} C_n\big]$, con $\gamma = 0.999$ por hora: las ganancias lejanas valen un poco menos
+\column{0.46\textwidth}
+\footnotesize
+\textbf{Lo que descarté y por qué}\\[2pt]
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{4.3cm}}
+\toprule
+Episodio & uno solo con todo: siempre el mismo orden \\
+Horizonte & 6 h: la comisión se come 18.6\% \\
+Datos & precios tal cual: no son estables \\
+\bottomrule
+\end{tabular}
+\end{columns}
+\end{frame}
+
+% 4 ---------------------------------------------------------------------------------------------
+\begin{frame}{Cada operación es una sola decisión; premiarla al cierre funcionó mejor}
+\begin{columns}[c,onlytextwidth]
+\column{0.5\textwidth}
+\includegraphics[width=\textwidth,height=3.4cm,keepaspectratio]{semi_markov.png}
+\column{0.47\textwidth}
+\small
+\begin{itemize}
+\item Cierra en stop-loss, take-profit o a las 24 h
+\item Si toca los dos en una hora, asumo el stop
+\item Descuento según lo que duró ($\gamma^\tau$), en DQN y PPO
+\end{itemize}
+\textbf{Contribución} $C_n = \log(1 + \text{ganancia neta}) - \lambda\,\text{MAE}$ (peor caída abierta)
+\vspace{3pt}
+
+\footnotesize
+\begin{tabular}{lrr}
+\toprule
+Validación (12 modelos) & Sharpe & Operaciones \\
+\midrule
+Al cierre (terminal) & \dato{{{abl_base}}} & {{abl_ops_base}} \\
+Hora por hora (por paso) & {{abl_recompensa_paso}} & {{abl_ops_paso}} \\
+\bottomrule
+\end{tabular}
+
+\nota{Hora por hora, el agente opera más y gana menos.}
+\end{columns}
+\end{frame}
+
+% 5 ---------------------------------------------------------------------------------------------
+\begin{frame}{El simulador funciona: 8 pruebas pasan y operar al azar pierde {{alea_retorno_total}}}
+\begin{columns}[c,onlytextwidth]
+\column{0.55\textwidth}
+\includegraphics[width=\textwidth,height=4.4cm,keepaspectratio]{p_entrenamiento.png}
+\column{0.42\textwidth}
+\begin{tarjeta}{Lo que comprueban las pruebas}
+\begin{itemize}
+\item \texttt{check\_env} sin avisos (formato Gymnasium)
+\item El agente nunca ve el futuro
+\item Las cuentas de dinero cuadran
+\end{itemize}
+\end{tarjeta}
+\vspace{2pt}
+\footnotesize
+\begin{tabular}{lr}
+\toprule
+Estrategia simple (prueba) & Retorno \\
+\midrule
+Aleatorio (5 semillas) & {{alea_retorno_total}} \\
+Siempre comprado & {{largo_retorno_total}} \\
+No operar & 0\% \\
+\bottomrule
+\end{tabular}
+
+\nota{Entrené 132 modelos y guardé el mejor momento de cada uno.}
+\end{columns}
+\end{frame}
+
+% 6 ---------------------------------------------------------------------------------------------
+\begin{frame}{Ir bien en validación no dice nada de la prueba ($\rho$ = {{corr_val_test}})}
+\begin{columns}[c,onlytextwidth]
+\column{0.44\textwidth}
+\includegraphics[width=\textwidth,height=5.6cm,keepaspectratio]{p_validacion_prueba.png}
+\column{0.53\textwidth}
+\footnotesize
+\begin{tabular}{llll}
+\toprule
+Fold & Entrena & Valida & Prueba \\
+\midrule
+1 & hasta 2021 & 2022 & 2023 \\
+2 & hasta 2022 & 2023 & 2024 \\
+3 & hasta 2023 & 2024 & 2025 \\
+4 & hasta 2024 & 2025 & 2026 (ene-abr) \\
+\bottomrule
+\end{tabular}
+
+\nota{Todos entrenan desde agosto de 2017.}
+\vspace{2pt}
+\small
+\begin{itemize}
+\item Fold 3: el mejor en validación operó solo 14 veces
+\item En prueba, ese mismo agente operó {{ag_f3_ops}} veces
+\item Quedarme con el mejor momento infla la validación
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% 7 ---------------------------------------------------------------------------------------------
+\begin{frame}{Mismo método, otro año, otro resultado: {{ag_f2_ret}} en 2024 y {{ag_f4_ret}} en 2026}
+\begin{columns}[T,onlytextwidth]
+\column{0.49\textwidth}
+\centering\small\textbf{2023: {{ag_f1_ret}}}\\[2pt]
+\includegraphics[width=\textwidth,height=3.2cm,keepaspectratio]{p_curvas_fold_1.png}
+\column{0.49\textwidth}
+\centering\small\textbf{2024: {{ag_f2_ret}}}\\[2pt]
+\includegraphics[width=\textwidth,height=3.2cm,keepaspectratio]{p_curvas_fold_2.png}
+\end{columns}
+\vspace{4pt}
+\begin{columns}[T,onlytextwidth]
+\column{0.32\textwidth}
+\begin{tarjeta}[rojo]{2024: su peor caída}
+{{dd_valor}} en un mercado de lado
+\end{tarjeta}
+\column{0.32\textwidth}
+\begin{tarjeta}[pizarra]{2025: casi no operó}
+Solo {{ag_f3_ops}} operaciones en todo el año
+\end{tarjeta}
+\column{0.32\textwidth}
+\begin{tarjeta}[rojo]{2026: el peor año}
+{{ag_f4_ret}}; acertó {{ag_f4_hit}}
+\end{tarjeta}
+\end{columns}
+\end{frame}
+
+% 8 ---------------------------------------------------------------------------------------------
+\begin{frame}{Las peores pérdidas llegaron justo después de movimientos bruscos}
+\begin{columns}[T,onlytextwidth]
+\column{0.41\textwidth}
+\includegraphics[width=\textwidth,height=3.6cm,keepaspectratio]{p_drawdown.png}
+\nota{Su peor racha: {{dd_pico}} a {{dd_fondo}}, {{dd_valor}}. BTC: {{dd_btc_cambio}}.}
+\column{0.56\textwidth}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Decisión (UTC) & Lado & Entrada → salida & Pérdida \\
+\midrule
+{{peor1_decision}} & {{peor1_lado}} & {{peor1_entrada}} → {{peor1_salida}} & \mal{{{peor1_ret}}} \\
+{{peor2_decision}} & {{peor2_lado}} & {{peor2_entrada}} → {{peor2_salida}} & \mal{{{peor2_ret}}} \\
+{{peor3_decision}} & {{peor3_lado}} & {{peor3_entrada}} → {{peor3_salida}} & \mal{{{peor3_ret}}} \\
+\bottomrule
+\end{tabular}
+
+\nota{Las tres cerraron por stop.}
+\small
+\begin{itemize}
+\item Entró tras horas de {{peor1_r_1}} y {{peor2_r_1}}
+\item Caer 6\% o 15\% se ve igual (recorte en $z = \pm 5$)
+\item En 2024 se movió con BTC (correlación {{ag_f2_corr}})
+\item {{ag_f2_largos}} de {{ag_f2_ops}} fueron compras
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% 9 ---------------------------------------------------------------------------------------------
+\begin{frame}{Quitar grupos de datos no cambia nada claro; DQN fue mejor que PPO}
+\begin{columns}[c,onlytextwidth]
+\column{0.5\textwidth}
+\includegraphics[width=\textwidth,height=4.6cm,keepaspectratio]{p_ablacion.png}
+\column{0.47\textwidth}
+\small
+\begin{itemize}
+\item Quité un grupo de datos a la vez y reentrené
+\item Las diferencias caben en el ruido entre modelos
+\end{itemize}
+\vspace{2pt}
+\footnotesize
+\begin{tabular}{lrr}
+\toprule
+Prueba (12 modelos) & DQN & PPO \\
+\midrule
+Retorno & \dato{{{dqn_retorno_total}}} & {{ppo_retorno_total}} \\
+Sharpe & \dato{{{dqn_sharpe}}} & {{ppo_sharpe}} \\
+Rotación del capital al año & {{dqn_rotacion_anual}} & {{ppo_rotacion_anual}} \\
+Aciertos & {{dqn_hit_rate}} & {{ppo_hit_rate}} \\
+\bottomrule
+\end{tabular}
+
+\nota{PPO explora más, y aquí explorar es pagar comisiones.}
+\end{columns}
+\end{frame}
+
+% 10 --------------------------------------------------------------------------------------------
+\begin{frame}{Cambiar los supuestos del simulador casi no mueve el resultado}
+\begin{columns}[c,onlytextwidth]
+\column{0.5\textwidth}
+\includegraphics[width=\textwidth,height=4.3cm,keepaspectratio]{p_sensibilidad.png}
+\column{0.47\textwidth}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\linewidth}\kpi{azul}{0\%}{operaciones con stop y meta en la misma hora}
+\column{0.48\linewidth}\kpi{pizarra}{1.38\%}{con barreras 4 veces más cerca}
+\end{columns}
+\vspace{2pt}
+\small
+\begin{itemize}
+\item Suponer la meta primero da lo mismo
+\item Datos 1 hora tarde: Sharpe {{sens_base_sharpe}} → {{sens_retraso_sharpe}}
+\item Comisión de 0.175\%: {{sens_base_ret}} → {{sens_costo_ret}}
+\end{itemize}
+\nota{Si el retraso no daña, es que no había información que perder.}
+\end{columns}
+\end{frame}
+
+% 11 --------------------------------------------------------------------------------------------
+\begin{frame}{En la vida real perdería más: el simulador es optimista}
+\begin{columns}[T,onlytextwidth]
+\column{0.49\textwidth}
+\begin{tarjeta}{Ejecución y datos}
+10,000 USD contra 46 a 61 M USD por hora.\\
+Faltan 687 horas de 00:00 UTC en 2025.
+\end{tarjeta}
+\vspace{3pt}
+\begin{tarjeta}{Si muchos lo copiaran}
+50 fondos comprarían juntos, más caro.\\
+Del otro lado: creadores de mercado.
+\end{tarjeta}
+\column{0.49\textwidth}
+\begin{tarjeta}{Tiempo de respuesta}
+2 segundos mueven el precio 0.012\%.\\
+Datos 1 hora tarde: el Sharpe no cambia.
+\end{tarjeta}
+\vspace{3pt}
+\begin{tarjeta}{Si el mercado cambia}
+Un 2018 o 2022 cambia la volatilidad.\\
+Los retornos recientes, más estables.
+\end{tarjeta}
+\end{columns}
+\vspace{4pt}
+\begin{tcolorbox}[enhanced,colback=rojo!8,colframe=rojo,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=2pt,bottom=2pt]
+\small\textbf{Advertencia:} el simulador cobra 0.125\% por lado, pero supone cero deslizamiento, cero impacto y ejecución instantánea.
+\end{tcolorbox}
+\end{frame}
+
+% 12 --------------------------------------------------------------------------------------------
+\begin{frame}{El simulador es sólido, pero el agente no tiene una ventaja real}
+\vspace{4pt}
+\begin{tarjeta}{1. Lo más sólido es el simulador}
+Operaciones de duración variable, comisiones incluidas y 8 pruebas que lo revisan.
+\end{tarjeta}
+\vspace{4pt}
+\begin{tarjeta}[rojo]{2. No encontré ventaja con precios por hora}
+Mi agente {{ag_retorno_total}} contra BTC {{btc_retorno_total}}; solo le gana al azar porque opera menos.
+\end{tarjeta}
+\vspace{4pt}
+\begin{tarjeta}[pizarra]{3. La prueba es optimista}
+Sin costos de ejecución reales ni retrasos: en la vida real perdería más.
+\end{tarjeta}
+\end{frame}
+
+% cierre ----------------------------------------------------------------------------------------
+\begin{frame}[plain,noframenumbering]{Preguntas y mapa del sistema}
+\centering
+\includegraphics[width=\textwidth,height=2.6cm,keepaspectratio]{pipeline.png}
+\vspace{4pt}
+
+\footnotesize
+\begin{tabular}{@{}>{\ttfamily}l>{\raggedright\arraybackslash}p{10.8cm}@{}}
+\toprule
+data.py & \texttt{calcular\_variables}, \texttt{Normalizador} (por fold, solo train), \texttt{tramo} \\
+env.py & \texttt{EntornoBTC.simular\_operacion}: entrada, barreras, cierre; \texttt{step}: $\tau$ \\
+reward.py & \texttt{terminal}, \texttt{por\_paso}, \texttt{mae}, \texttt{contribucion} \\
+train.py & \texttt{BufferSemiMarkov}, \texttt{RolloutSemiMarkov}, \texttt{Registro} (parada temprana en validación) \\
+evaluate.py & \texttt{metricas}, \texttt{benchmark\_btc}, \texttt{alfa\_beta}, \texttt{seccion\_drawdown} \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\end{document}

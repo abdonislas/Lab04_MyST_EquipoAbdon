@@ -1,0 +1,18 @@
+digraph G {
+  rankdir=LR; nodesep=0.35; ranksep=0.45;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#eef3f8", color="#1f4e79"];
+  edge [color="#555555", fontname="Helvetica", fontsize=9];
+  csv [label="data/\nBinance_BTCUSDT_1h.csv\nspy_diario.csv", shape=folder, fillcolor="#fff4e0", color="#e08a00"];
+  data [label="data.py\ncargar_btc · calcular_variables\nNormalizador (por fold, solo train)\nregimenes · analisis_variables"];
+  env [label="env.py\nEntornoBTC (Gymnasium)\nsimular_operacion: stop / TP /\nhorizonte / cierre · info[duracion]"];
+  reward [label="reward.py\ncontribucion:\nterminal o por paso − λ·MAE"];
+  train [label="train.py\nDQN + BufferSemiMarkov (γ^τ)\nPPO + RolloutSemiMarkov (γ^τ)\nRegistro: parada temprana en val"];
+  evaluate [label="evaluate.py\ncorrer_politica · metricas\nbenchmarks · bitacora · alfa/beta"];
+  plots [label="plots.py\nEDA · curvas · capital\ndrawdown · barras"];
+  art [label="artifacts/\nPDF, CSV, PNG,\nmodelos", shape=folder, fillcolor="#fff4e0", color="#e08a00"];
+  main [label="main.py\netapas: datos → entrenamiento\n→ validacion → prueba", fillcolor="#1f4e79", fontcolor="white"];
+  tests [label="tests/\ncheck_env · causalidad\nop. de referencia · identidad contable", fillcolor="#eaf4e4", color="#6b8e23"];
+  csv -> data -> env; reward -> env; env -> train -> evaluate -> plots -> art; data -> evaluate;
+  main -> data [style=dashed]; main -> train [style=dashed]; main -> evaluate [style=dashed];
+  tests -> env [style=dotted]; tests -> data [style=dotted];
+}
