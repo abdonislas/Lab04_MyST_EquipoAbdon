@@ -1,0 +1,106 @@
+{
+ "fold": 2,
+ "algoritmo": "DQN",
+ "hp": {
+  "lr": 0.0001,
+  "lambda_mae": 0.0
+ },
+ "semilla": 0,
+ "pasos": 100000,
+ "quitar": [
+  "volatilidad"
+ ],
+ "cfg_extra_id": "",
+ "cfg_entorno": {
+  "horizonte": 24,
+  "k_stop": 1.0,
+  "k_take": 1.5,
+  "permitir_corto": true,
+  "stop_primero": true,
+  "retraso_datos": 0,
+  "largo_episodio": 720,
+  "aleatorio": true,
+  "recompensa": "terminal",
+  "lambda_mae": 0.0,
+  "escala_recompensa": 100.0,
+  "gamma_barra": 0.999,
+  "capital_inicial": 10000.0,
+  "costo": 0.00125
+ },
+ "gamma": 0.999,
+ "segundos": 76.5,
+ "mejor_pasos": 10000,
+ "versiones": {
+  "python": "3.13.18",
+  "stable_baselines3": "2.9.2",
+  "gymnasium": "1.4.0",
+  "torch": "2.15.0+cu132",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5"
+ },
+ "columnas_estado": [
+  "r_1",
+  "r_6",
+  "r_24",
+  "r_168",
+  "dist_sma_168",
+  "dist_sma_720",
+  "dd_720",
+  "z_volumen_168",
+  "hora_sin",
+  "hora_cos",
+  "dia_sin",
+  "dia_cos",
+  "t_mu_168",
+  "sigma_ewma"
+ ],
+ "normalizador": {
+  "mediana": {
+   "r_1": 9.381425615551109e-05,
+   "r_6": 0.00038045121973162566,
+   "r_24": 0.0009973214844745115,
+   "r_168": 0.00498778700623248,
+   "dist_sma_168": 0.0024440859045551377,
+   "dist_sma_720": 0.002125888675418963,
+   "dd_720": -0.12105316069845173,
+   "z_volumen_168": -0.08131373947667023,
+   "hora_sin": 0.0,
+   "hora_cos": -1.8369701987210297e-16,
+   "dia_sin": 0.0,
+   "dia_cos": -0.22252093395631434,
+   "t_mu_168": 0.06327175977254221,
+   "sigma_ewma": 0.006357509934119023
+  },
+  "escala": {
+   "r_1": 0.0044303040153030075,
+   "r_6": 0.010856202276045133,
+   "r_24": 0.026712508833029315,
+   "r_168": 0.08220547622791227,
+   "dist_sma_168": 0.04555421388836328,
+   "dist_sma_720": 0.11769148316432684,
+   "dd_720": 0.12339368160330783,
+   "z_volumen_168": 0.9853576784773884,
+   "hora_sin": 1.0483421514997,
+   "hora_cos": 1.0483421514997,
+   "dia_sin": 1.159127475860682,
+   "dia_cos": 1.1300657299934416,
+   "t_mu_168": 0.9878413039867125,
+   "sigma_ewma": 0.0032182198582955666
+  },
+  "recorte": 5.0
+ },
+ "validacion": {
+  "retorno_total": 0.1624056438896757,
+  "retorno_anual": 0.1624056438896757,
+  "vol_anual": 0.25602890942779244,
+  "sharpe": 0.7135070345357045,
+  "sortino": 1.2319492536596928,
+  "max_drawdown": -0.18032858381149286,
+  "calmar": 0.9006095454032237,
+  "operaciones": 99.0,
+  "hit_rate": 0.45454545454545453,
+  "duracion_media_h": 17.7979797979798,
+  "rotacion_anual": 198.06263628577332,
+  "costos_sobre_capital": 0.31047196726376836
+ }
+}

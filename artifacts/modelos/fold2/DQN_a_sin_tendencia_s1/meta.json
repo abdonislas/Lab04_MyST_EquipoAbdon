@@ -1,0 +1,112 @@
+{
+ "fold": 2,
+ "algoritmo": "DQN",
+ "hp": {
+  "lr": 0.0001,
+  "lambda_mae": 0.0
+ },
+ "semilla": 1,
+ "pasos": 100000,
+ "quitar": [
+  "tendencia"
+ ],
+ "cfg_extra_id": "",
+ "cfg_entorno": {
+  "horizonte": 24,
+  "k_stop": 1.0,
+  "k_take": 1.5,
+  "permitir_corto": true,
+  "stop_primero": true,
+  "retraso_datos": 0,
+  "largo_episodio": 720,
+  "aleatorio": true,
+  "recompensa": "terminal",
+  "lambda_mae": 0.0,
+  "escala_recompensa": 100.0,
+  "gamma_barra": 0.999,
+  "capital_inicial": 10000.0,
+  "costo": 0.00125
+ },
+ "gamma": 0.999,
+ "segundos": 76.5,
+ "mejor_pasos": 10000,
+ "versiones": {
+  "python": "3.13.18",
+  "stable_baselines3": "2.9.2",
+  "gymnasium": "1.4.0",
+  "torch": "2.15.0+cu132",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5"
+ },
+ "columnas_estado": [
+  "r_1",
+  "r_6",
+  "r_24",
+  "r_168",
+  "vol_24",
+  "vol_168",
+  "ratio_vol",
+  "parkinson_24",
+  "rango_1",
+  "z_volumen_168",
+  "hora_sin",
+  "hora_cos",
+  "dia_sin",
+  "dia_cos",
+  "t_mu_168",
+  "sigma_ewma"
+ ],
+ "normalizador": {
+  "mediana": {
+   "r_1": 9.196777699571612e-05,
+   "r_6": 0.00038752730002844515,
+   "r_24": 0.0010111055252721712,
+   "r_168": 0.0050037502621078644,
+   "vol_24": 0.00596794748355169,
+   "vol_168": 0.006753278663480106,
+   "ratio_vol": -0.14051534609215238,
+   "parkinson_24": 0.006547224918009109,
+   "rango_1": 0.008476511250781193,
+   "z_volumen_168": -0.07805203477124159,
+   "hora_sin": 0.0,
+   "hora_cos": -1.8369701987210297e-16,
+   "dia_sin": 0.0,
+   "dia_cos": -0.22252093395631434,
+   "t_mu_168": 0.06238150200971586,
+   "sigma_ewma": 0.006401917531840554
+  },
+  "escala": {
+   "r_1": 0.004461957476795319,
+   "r_6": 0.01095664655808644,
+   "r_24": 0.02689155667398417,
+   "r_168": 0.08237971633215349,
+   "vol_24": 0.003648234206102068,
+   "vol_168": 0.0030229739137918746,
+   "ratio_vol": 0.363873566129581,
+   "parkinson_24": 0.0033986277920971704,
+   "rango_1": 0.006381339435634401,
+   "z_volumen_168": 0.9852853758355739,
+   "hora_sin": 1.0483421514997,
+   "hora_cos": 1.0483421514997,
+   "dia_sin": 1.159127475860682,
+   "dia_cos": 1.1300657299934416,
+   "t_mu_168": 0.9807234354855369,
+   "sigma_ewma": 0.0032724048660926516
+  },
+  "recorte": 5.0
+ },
+ "validacion": {
+  "retorno_total": 0.11967865716015402,
+  "retorno_anual": 0.11967865716015402,
+  "vol_anual": 0.1504517458097826,
+  "sharpe": 0.8254558276940615,
+  "sortino": 1.4249979848970888,
+  "max_drawdown": -0.12693305263154797,
+  "calmar": 0.9428486487877079,
+  "operaciones": 22.0,
+  "hit_rate": 0.5,
+  "duracion_media_h": 18.59090909090909,
+  "rotacion_anual": 43.317100119008934,
+  "costos_sobre_capital": 0.0628695614080702
+ }
+}

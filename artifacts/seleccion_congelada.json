@@ -1,0 +1,86 @@
+{
+ "criterio": "Sharpe diario anualizado en validacion; configuracion con semilla 0, agente final = semilla con mayor Sharpe en validacion del algoritmo principal",
+ "algoritmo_principal": "DQN",
+ "folds": {
+  "1": {
+   "configuraciones": {
+    "DQN": {
+     "id": "a",
+     "lr": 0.0001,
+     "lambda_mae": 0.0
+    },
+    "PPO": {
+     "id": "b",
+     "lr": 0.0001,
+     "lambda_mae": 0.5
+    }
+   },
+   "agente_final": {
+    "algoritmo": "DQN",
+    "config": "a",
+    "semilla": 2,
+    "sharpe_validacion": 0.08301270417443966
+   }
+  },
+  "2": {
+   "configuraciones": {
+    "DQN": {
+     "id": "a",
+     "lr": 0.0001,
+     "lambda_mae": 0.0
+    },
+    "PPO": {
+     "id": "b",
+     "lr": 0.0001,
+     "lambda_mae": 0.5
+    }
+   },
+   "agente_final": {
+    "algoritmo": "DQN",
+    "config": "a",
+    "semilla": 0,
+    "sharpe_validacion": 0.6737272303316221
+   }
+  },
+  "3": {
+   "configuraciones": {
+    "DQN": {
+     "id": "b",
+     "lr": 0.0001,
+     "lambda_mae": 0.5
+    },
+    "PPO": {
+     "id": "b",
+     "lr": 0.0001,
+     "lambda_mae": 0.5
+    }
+   },
+   "agente_final": {
+    "algoritmo": "DQN",
+    "config": "b",
+    "semilla": 1,
+    "sharpe_validacion": 1.6855908880995865
+   }
+  },
+  "4": {
+   "configuraciones": {
+    "DQN": {
+     "id": "b",
+     "lr": 0.0001,
+     "lambda_mae": 0.5
+    },
+    "PPO": {
+     "id": "d",
+     "lr": 0.0003,
+     "lambda_mae": 0.5
+    }
+   },
+   "agente_final": {
+    "algoritmo": "DQN",
+    "config": "b",
+    "semilla": 0,
+    "sharpe_validacion": 1.0444545615874976
+   }
+  }
+ }
+}

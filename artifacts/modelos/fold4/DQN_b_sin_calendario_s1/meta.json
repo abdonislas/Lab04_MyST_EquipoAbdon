@@ -1,0 +1,109 @@
+{
+ "fold": 4,
+ "algoritmo": "DQN",
+ "hp": {
+  "lr": 0.0001,
+  "lambda_mae": 0.5
+ },
+ "semilla": 1,
+ "pasos": 100000,
+ "quitar": [
+  "calendario"
+ ],
+ "cfg_extra_id": "",
+ "cfg_entorno": {
+  "horizonte": 24,
+  "k_stop": 1.0,
+  "k_take": 1.5,
+  "permitir_corto": true,
+  "stop_primero": true,
+  "retraso_datos": 0,
+  "largo_episodio": 720,
+  "aleatorio": true,
+  "recompensa": "terminal",
+  "lambda_mae": 0.5,
+  "escala_recompensa": 100.0,
+  "gamma_barra": 0.999,
+  "capital_inicial": 10000.0,
+  "costo": 0.00125
+ },
+ "gamma": 0.999,
+ "segundos": 70.9,
+ "mejor_pasos": 40000,
+ "versiones": {
+  "python": "3.13.18",
+  "stable_baselines3": "2.9.2",
+  "gymnasium": "1.4.0",
+  "torch": "2.15.0+cu132",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5"
+ },
+ "columnas_estado": [
+  "r_1",
+  "r_6",
+  "r_24",
+  "r_168",
+  "vol_24",
+  "vol_168",
+  "ratio_vol",
+  "parkinson_24",
+  "rango_1",
+  "dist_sma_168",
+  "dist_sma_720",
+  "dd_720",
+  "z_volumen_168",
+  "t_mu_168",
+  "sigma_ewma"
+ ],
+ "normalizador": {
+  "mediana": {
+   "r_1": 9.019441214164203e-05,
+   "r_6": 0.0003409261645295203,
+   "r_24": 0.001016288830249401,
+   "r_168": 0.006294666464573773,
+   "vol_24": 0.005300810510140974,
+   "vol_168": 0.0059715214701897635,
+   "ratio_vol": -0.13409992015311062,
+   "parkinson_24": 0.005799663888258765,
+   "rango_1": 0.007355760697233649,
+   "dist_sma_168": 0.002941758658095317,
+   "dist_sma_720": 0.009834629545049545,
+   "dd_720": -0.09147802320239062,
+   "z_volumen_168": -0.08669761695854558,
+   "t_mu_168": 0.0888885593376594,
+   "sigma_ewma": 0.005696204546400118
+  },
+  "escala": {
+   "r_1": 0.003938166279838728,
+   "r_6": 0.009640838869803901,
+   "r_24": 0.023365720002813783,
+   "r_168": 0.0734692993065776,
+   "vol_24": 0.0031811491521665748,
+   "vol_168": 0.0025924962817827934,
+   "ratio_vol": 0.37473467321811993,
+   "parkinson_24": 0.0031200416283834755,
+   "rango_1": 0.00572100084630602,
+   "dist_sma_168": 0.04105831037301096,
+   "dist_sma_720": 0.10207543216887663,
+   "dd_720": 0.10589781840168636,
+   "z_volumen_168": 0.9998429775733351,
+   "t_mu_168": 0.9747765846690251,
+   "sigma_ewma": 0.002899415964555881
+  },
+  "recorte": 5.0
+ },
+ "validacion": {
+  "retorno_total": 0.14954222077594914,
+  "retorno_anual": 0.15739500643058113,
+  "vol_anual": 0.12187420533439892,
+  "sharpe": 1.2588167687268306,
+  "sortino": 3.1011508255346154,
+  "max_drawdown": -0.04312815012116389,
+  "calmar": 3.6494726991163966,
+  "operaciones": 11.0,
+  "hit_rate": 0.6363636363636364,
+  "duracion_media_h": 23.09090909090909,
+  "rotacion_anual": 21.39499937611015,
+  "costos_sobre_capital": 0.02892428904163038
+ }
+}

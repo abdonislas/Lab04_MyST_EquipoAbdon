@@ -1,0 +1,198 @@
+{
+ "versiones": {
+  "python": "3.12.10",
+  "stable_baselines3": "2.9.2",
+  "gymnasium": "1.4.0",
+  "torch": "2.15.0+cpu",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5"
+ },
+ "semillas_entrenamiento": [
+  0,
+  1,
+  2
+ ],
+ "semillas_aleatorio": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "pasos_por_modelo": 100000,
+ "gamma_por_barra": 0.999,
+ "grid": {
+  "DQN": {
+   "a": {
+    "lr": 0.0001,
+    "lambda_mae": 0.0
+   },
+   "b": {
+    "lr": 0.0001,
+    "lambda_mae": 0.5
+   },
+   "c": {
+    "lr": 0.0005,
+    "lambda_mae": 0.0
+   },
+   "d": {
+    "lr": 0.0005,
+    "lambda_mae": 0.5
+   }
+  },
+  "PPO": {
+   "a": {
+    "lr": 0.0001,
+    "lambda_mae": 0.0
+   },
+   "b": {
+    "lr": 0.0001,
+    "lambda_mae": 0.5
+   },
+   "c": {
+    "lr": 0.0003,
+    "lambda_mae": 0.0
+   },
+   "d": {
+    "lr": 0.0003,
+    "lambda_mae": 0.5
+   }
+  }
+ },
+ "entorno_por_defecto": {
+  "horizonte": 24,
+  "k_stop": 1.0,
+  "k_take": 1.5,
+  "permitir_corto": true,
+  "stop_primero": true,
+  "retraso_datos": 0,
+  "largo_episodio": 720,
+  "aleatorio": true,
+  "recompensa": "terminal",
+  "lambda_mae": 0.0,
+  "escala_recompensa": 100.0,
+  "gamma_barra": 0.999,
+  "capital_inicial": 10000.0,
+  "costo": 0.00125
+ },
+ "folds": {
+  "1": {
+   "train": [
+    "2017-08-01",
+    "2021-12-31"
+   ],
+   "val": [
+    "2022-01-01",
+    "2022-12-31"
+   ],
+   "test": [
+    "2023-01-01",
+    "2023-12-31"
+   ]
+  },
+  "2": {
+   "train": [
+    "2017-08-01",
+    "2022-12-31"
+   ],
+   "val": [
+    "2023-01-01",
+    "2023-12-31"
+   ],
+   "test": [
+    "2024-01-01",
+    "2024-12-31"
+   ]
+  },
+  "3": {
+   "train": [
+    "2017-08-01",
+    "2023-12-31"
+   ],
+   "val": [
+    "2024-01-01",
+    "2024-12-31"
+   ],
+   "test": [
+    "2025-01-01",
+    "2025-12-31"
+   ]
+  },
+  "4": {
+   "train": [
+    "2017-08-01",
+    "2024-12-31"
+   ],
+   "val": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "test": [
+    "2026-01-01",
+    "2026-04-30"
+   ]
+  }
+ },
+ "comando": "python main.py",
+ "ejecuciones": [
+  {
+   "fin_utc": "2026-11-25T19:02:04+00:00",
+   "etapas": [
+    "datos",
+    "entrenamiento",
+    "validacion",
+    "prueba"
+   ],
+   "segundos": 5186
+  },
+  {
+   "fin_utc": "2026-11-25T19:04:10+00:00",
+   "etapas": [
+    "prueba"
+   ],
+   "segundos": 58
+  },
+  {
+   "fin_utc": "2026-11-25T19:10:02+00:00",
+   "etapas": [
+    "validacion",
+    "prueba"
+   ],
+   "segundos": 193
+  },
+  {
+   "fin_utc": "2026-11-25T21:03:26+00:00",
+   "etapas": [
+    "datos",
+    "validacion",
+    "prueba"
+   ],
+   "segundos": 337
+  },
+  {
+   "fin_utc": "2026-11-25T21:07:01+00:00",
+   "etapas": [
+    "validacion"
+   ],
+   "segundos": 134
+  },
+  {
+   "fin_utc": "2026-11-29T21:20:42+00:00",
+   "etapas": [
+    "validacion",
+    "prueba"
+   ],
+   "segundos": 162
+  },
+  {
+   "fin_utc": "2026-11-29T23:31:49+00:00",
+   "etapas": [
+    "datos",
+    "entrenamiento",
+    "validacion",
+    "prueba"
+   ],
+   "segundos": 374
+  }
+ ]
+}

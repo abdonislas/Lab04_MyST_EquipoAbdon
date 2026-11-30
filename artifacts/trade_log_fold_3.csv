@@ -1,0 +1,3 @@
+fecha_entrada,fecha_salida,lado,razon_salida,precio_entrada,precio_salida,tamano_usd,pnl_bruto,costos,pnl_neto,duracion_h,ambigua_intrabarra,capital_despues,fecha_decision
+2025-01-07 17:00:00,2025-01-08 16:00:00,corto,horizonte,97733.580000,94787.870000,10000.000000,301.402036,24.623247,276.778789,24,False,10276.778789,2025-01-07 16:00:00
+2025-03-03 15:00:00,2025-03-04 01:00:00,largo,stop,89264.510000,83901.131846,10276.778789,-617.471051,24.920108,-642.391160,11,False,9634.387629,2025-03-03 14:00:00
